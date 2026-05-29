@@ -58,6 +58,7 @@ export default function FeaturesSection() {
 
   return (
     <section 
+      id="featured"
       style={{ backgroundImage: `url(${secondSectionBG})` }}
       className="relative w-full bg-cover bg-center bg-no-repeat py-24 px-6 md:px-12 lg:px-24 select-none"
     >

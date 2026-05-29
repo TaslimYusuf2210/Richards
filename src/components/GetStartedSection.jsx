@@ -26,7 +26,7 @@ export default function GetStartedSection() {
 
   return (
     <section
-      id="get-started"
+      id="pricing"
       style={{ backgroundImage: `url(${getStartedBG})` }}
       className="relative w-full bg-cover bg-center bg-no-repeat py-24 px-6 md:px-12 lg:px-24 select-none"
     >

@@ -4,6 +4,7 @@ import heroBg from '../assets/hero-bg.jpg';
 export default function HeroSection() {
   return (
     <section 
+      id="hero"
       className="relative min-height-screen min-h-screen w-full flex flex-col justify-between bg-cover bg-center select-none"
       style={{ backgroundImage: `url(${heroBg})` }}
     >
@@ -15,7 +16,7 @@ export default function HeroSection() {
 
       {/* Hero Content */}
       <div className="relative z-10 flex-grow flex flex-col items-center justify-center text-center px-4 max-w-5xl mx-auto mt-8 md:mt-12">
-        <h1 className="text-white text-4xl sm:text-6xl md:text-7xl font-bold font-fjalla uppercase tracking-wider leading-[1.08] max-w-4xl">
+        <h1 className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-fjalla uppercase tracking-wider leading-[1.08] max-w-4xl">
           DISCOVER THE{' '}
           <span className="bg-gradient-to-b from-ultimate-start to-ultimate-end bg-clip-text text-transparent inline-block">
             ULTIMATE
