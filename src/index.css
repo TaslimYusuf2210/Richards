@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --font-alegreya: "Alegreya Sans", sans-serif;
+  --font-fjalla: "Fjalla One", sans-serif;
+  --font-work-sans: "Work Sans", sans-serif;
+
+  --color-ultimate-start: #FBC229;
+  --color-ultimate-end: #F7890D;
+  --color-button-start: #F7890D;
+  --color-button-end: #C36C09;
+}
+
+/* Base resets & global styles */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #0b0c10;
+  color: #ffffff;
+  overflow-x: hidden;
+  font-family: var(--font-alegreya);
+}
+
+/* Custom background helper for premium overlay */
+.hero-gradient-overlay {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+/* Smooth transitions */
+.transition-all-300 {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Feature image shadows — Figma spec:
+   Inner shadow: X=0, Y=1.5, Blur=3, #FEE9D3 at 25%
+   Drop shadow: X=0, Y=0, Blur=24, #FC9F43
+   
+   ↓ Control shadow strength here — increase rgba opacity or blur values to make it stronger
+*/
+.feature-image-shadow {
+  box-shadow:
+    0px 0px 40px 6px rgba(252, 159, 67, 0.55),
+    0px 20px 60px 0px rgba(0, 0, 0, 0.75);
+}
+
+
+/* Step Cards - Figma spec:
+   Background: Linear Gradient #F79526 (65%) → #F79526 (25%) as warm amber fill
+   Border: Linear Gradient #FAD163 → transparent (#231C07 at 0%) — top gold, fades out at bottom
+   Background blur: 32
+   Drop shadow: X=0, Y=0, Blur=16, Spread=4, #FCA643 at 15%
+   
+   The gradient border is achieved via ::before pseudo-element + CSS mask technique,
+   which is the correct way to combine border-radius + gradient borders.
+*/
+.step-card-gradient {
+  position: relative;
+  background: linear-gradient(180deg, rgba(247, 149, 38, 0.18) 0%, #231C07 100%);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow:
+    0px 0px 16px 4px rgba(252, 166, 67, 0.15),
+    0 25px 50px rgba(0, 0, 0, 0.55);
+  border-radius: 24px;
+  /* transparent border to reserve space for ::before gradient border */
+  border: 1px solid transparent;
+}
+
+/* Gradient border using mask technique:
+   Top = gold (#FAD163), Bottom = transparent */
+.step-card-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(180deg, #FAD163 0%, transparent 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Testimonial Section - Figma spec:
+   Background Radial Vignette: Center #000000 at 70% opacity -> Outer #000000 at 100% opacity
+   Inner Container: Linear Gradient #F79526 (65%) -> #F79526 (8%) as translucent fill
+   Border: 1px, Linear Gradient #FAB363 -> #231607 (0%) — top gold, fades out to transparent at bottom
+   Background blur: 32
+   Drop shadow: X=0, Y=16, Blur=16, Spread=4
+*/
+.testimonial-bg-radial {
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 1) 100%);
+}
+
+.testimonial-card-gradient {
+  position: relative;
+  background: linear-gradient(180deg, rgba(247, 149, 38, 0.065) 0%, rgba(247, 149, 38, 0.008) 100%);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow: 
+    0px 16px 16px 4px rgba(0, 0, 0, 0.55),
+    0px 0px 40px 2px rgba(247, 149, 38, 0.02);
+  border-radius: 24px;
+  border: 1px solid transparent;
+}
+
+.testimonial-card-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(180deg, #FAB363 0%, rgba(35, 22, 7, 0) 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Get Started / Pricing Cards - Fifth Section
+   Left Card: Fades out border at bottom, subtle glow drop shadow
+   Right Card: Fades out border at top, highly prominent neon glow drop shadow
+*/
+.get-started-card-left {
+  position: relative;
+  background: linear-gradient(180deg, rgba(247, 149, 38, 0.21) 0%, rgba(247, 149, 38, 0.08) 100%);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow: 
+    0px 0px 16px 4px rgba(252, 166, 67, 0.15),
+    0px 20px 40px 0px rgba(0, 0, 0, 0.45);
+  border-radius: 24px;
+  border: 1px solid transparent;
+}
+
+.get-started-card-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(180deg, #FAB363 0%, rgba(35, 22, 7, 0) 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.get-started-card-right {
+  position: relative;
+  background: linear-gradient(180deg, rgba(247, 149, 38, 0.95) 0%, rgba(53, 35, 15, 0.65) 100%);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow: 
+    0px 0px 40px 0px rgba(242, 141, 26, 0.90),
+    0px 25px 50px 0px rgba(0, 0, 0, 0.55);
+  border-radius: 24px;
+  border: 1px solid transparent;
+}
+
+.get-started-card-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(0deg, #FAC841 0%, rgba(35, 28, 7, 0) 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Gradient borders for custom buttons (lighter top, deeper bottom) */
+.gradient-border-btn-hero {
+  position: relative;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px; /* rounded-sm */
+}
+
+.gradient-border-btn-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  padding: 1.5px;
+  background: linear-gradient(180deg, #FBC229 0%, #F7890D 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.gradient-border-btn-started {
+  position: relative;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px; /* rounded-[12px] */
+}
+
+.gradient-border-btn-started::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 1.5px;
+  background: linear-gradient(180deg, #FBC229 0%, #F7890D 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+}
