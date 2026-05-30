@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLazyBackground } from '../hooks/useLazyBackground';
 
 // Background image
 import getStartedBG from '../assets/getStartedBG.jpg';
@@ -8,6 +9,7 @@ import Check from '../assets/Check.svg';
 import checkMiss from '../assets/checkMiss.svg';
 
 export default function GetStartedSection() {
+  const [sectionRef, isVisible] = useLazyBackground();
   const planBenefits = [
     { text: "A curated selection of grooming and lifestyle products.", included: true },
     { text: "Free shipping on all orders.", included: true },
@@ -27,7 +29,8 @@ export default function GetStartedSection() {
   return (
     <section
       id="pricing"
-      style={{ backgroundImage: `url(${getStartedBG})` }}
+      ref={sectionRef}
+      style={{ backgroundImage: isVisible ? `url(${getStartedBG})` : 'none' }}
       className="relative w-full bg-cover bg-center bg-no-repeat py-24 px-6 md:px-12 lg:px-24 select-none"
     >
       {/* Ambient dark vignette for maximum atmospheric depth and contrast */}

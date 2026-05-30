@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLazyBackground } from '../hooks/useLazyBackground';
 
 // Background image
 import testimonialBG from '../assets/testimonialBG.jpg';
@@ -8,6 +9,7 @@ import orangeGradientSymbol from '../assets/orangeGradientSymbol.png';
 import softLifeSymbol from '../assets/softLifeSymbol.png';
 
 export default function TestimonialSection() {
+  const [sectionRef, isVisible] = useLazyBackground();
   const testimonials = [
     {
       id: 1,
@@ -50,7 +52,8 @@ export default function TestimonialSection() {
   return (
     <section
       id="testimonials"
-      style={{ backgroundImage: `url(${testimonialBG})` }}
+      ref={sectionRef}
+      style={{ backgroundImage: isVisible ? `url(${testimonialBG})` : 'none' }}
       className="relative w-full bg-cover bg-center bg-no-repeat py-24 px-6 md:px-12 lg:px-24 select-none"
     >
       {/* 70% opacity solid black overlay requested by user */}

@@ -1,4 +1,5 @@
 import React from "react";
+import { useLazyBackground } from '../hooks/useLazyBackground';
 
 // Background and decorative assets
 import footerBG from "../assets/footerBG.jpg";
@@ -6,12 +7,14 @@ import symbolLogo from "../assets/Symbol.png";
 import footerSymbol from "../assets/footerSymbol.png";
 
 export default function Footer() {
+  const [sectionRef, isVisible] = useLazyBackground();
   return (
     <footer className="relative w-full bg-[#100A03]/90 lg:py-0 py-8 px-6 md:px-12 lg:px-24 select-none overflow-hidden text-white font-work-sans">
       {/* Background image overlay matching Figma properties:
           Opacity = 35% and Color Overlay = #100A03 */}
       <div
-        style={{ backgroundImage: `url(${footerBG})` }}
+        ref={sectionRef}
+        style={{ backgroundImage: isVisible ? `url(${footerBG})` : 'none' }}
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.15] pointer-events-none z-0"
         aria-hidden="true"
       />

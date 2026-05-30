@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLazyBackground } from '../hooks/useLazyBackground';
 
 // Background image
 import thirdSectionBG from '../assets/thirdSectionBG.jpg';
@@ -14,6 +15,7 @@ import calendarBG from '../assets/Calendar.png';
 import discoverBG from '../assets/Discover.png';
 
 export default function HowItWorksSection() {
+  const [sectionRef, isVisible] = useLazyBackground();
   const steps = [
     {
       id: 1,
@@ -47,7 +49,8 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      style={{ backgroundImage: `url(${thirdSectionBG})` }}
+      ref={sectionRef}
+      style={{ backgroundImage: isVisible ? `url(${thirdSectionBG})` : 'none' }}
       className="relative w-full bg-cover bg-center bg-no-repeat py-24 px-6 md:px-12 lg:px-24 select-none"
     >
       {/* Dark overlay for depth */}
