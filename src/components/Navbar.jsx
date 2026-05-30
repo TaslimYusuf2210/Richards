@@ -9,8 +9,8 @@ export default function Navbar() {
     { name: 'PRICING', href: '#pricing' },
     { name: 'HOW IT WORKS', href: '#how-it-works' },
     { name: 'FEATURED', href: '#featured' },
-    { name: 'GIFT CARDS', href: '#gift-cards' },
-    { name: 'FAQ', href: '#faq' },
+    { name: 'TESTIMONIALS', href: '#testimonials' },
+    // { name: 'FAQ', href: '#faq' },
   ];
 
   // Handle scroll for sticky navbar
