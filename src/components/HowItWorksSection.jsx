@@ -59,10 +59,10 @@ export default function HowItWorksSection() {
           <span className="bg-gradient-to-b from-ultimate-start to-ultimate-end bg-clip-text text-transparent inline-block uppercase font-fjalla text-[14px] tracking-widest font-bold">
             HOW IT WORKS
           </span>
-          <h2 className="mt-3 text-white text-3xl sm:text-5xl font-fjalla uppercase tracking-wide leading-tight">
+          <h2 className="mt-3 text-white text-3xl sm:text-4xl md:text-5xl font-fjalla uppercase tracking-wide leading-tight">
             ALL IT TAKES ARE THREE STEPS
           </h2>
-          <p className="mt-4 text-gray-300 text-lg sm:text-xl font-alegreya font-light max-w-2xl mx-auto tracking-wide">
+          <p className="mt-4 text-gray-300 text-lg md:text-xl font-alegreya font-light max-w-2xl mx-auto tracking-wide">
             It doesn't get any easier than this.
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function HowItWorksSection() {
           {steps.map((step) => (
             <div
               key={step.id}
-              className="step-card-gradient rounded-[24px] p-8 md:p-10 flex flex-col justify-start items-start text-left transition-all-300 hover:scale-[1.03] overflow-hidden"
+              className=" w-full step-card-gradient rounded-[24px] p-8 md:p-10 flex flex-col justify-start items-start text-left transition-all-300 hover:scale-[1.03] overflow-hidden"
             >
               {/* Faint corner background image - top right */}
               <img

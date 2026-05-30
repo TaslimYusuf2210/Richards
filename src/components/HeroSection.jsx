@@ -18,7 +18,7 @@ export default function HeroSection() {
       <div className="relative z-10 flex-grow flex flex-col items-center justify-center text-center px-4 max-w-5xl mx-auto mt-8 md:mt-12">
         <h1 className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-fjalla uppercase tracking-wider leading-[1.08] max-w-4xl">
           DISCOVER THE{' '}
-          <span className="bg-gradient-to-b from-ultimate-start to-ultimate-end bg-clip-text text-transparent inline-block">
+          <span className="bg-gradient-to-b from-ultimate-start to-ultimate-end bg-clip-text text-transparent inline-block drop-shadow-[0_0_20px_rgba(251,194,41,0.8)]">
             ULTIMATE
           </span>{' '}
           MEN'S GROOMING SUBSCRIPTION SERVICE

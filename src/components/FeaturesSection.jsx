@@ -68,10 +68,10 @@ export default function FeaturesSection() {
         <span className="bg-gradient-to-b from-ultimate-start to-ultimate-end bg-clip-text text-transparent inline-block uppercase font-fjalla text-[14px] tracking-widest font-bold">
           FEATURES
         </span>
-        <h2 className="mt-3 text-white text-3xl sm:text-5xl font-fjalla uppercase tracking-wide leading-tight">
+        <h2 className="mt-3 text-white text-3xl sm:text-4xl md:text-5xl font-fjalla uppercase tracking-wide leading-tight">
           TAILORED TO YOUR NEEDS
         </h2>
-        <p className="mt-4 text-gray-400 text-lg sm:text-xl font-alegreya font-light max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-4 text-gray-400 text-lg md:text-xl font-alegreya font-light max-w-2xl mx-auto leading-relaxed">
           Richards™ gives you a customized selection of grooming and lifestyle products that fit your preferences and lifestyle.
         </p>
       </div>
@@ -84,11 +84,11 @@ export default function FeaturesSection() {
             className="flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-20"
           >
             {/* Text Box */}
-            <div className={`w-full md:w-1/2 flex flex-col justify-center ${feat.reverse ? 'order-2 md:pl-6' : 'order-2 md:order-1 md:pr-6'}`}>
-              <h3 className="text-white text-2xl sm:text-3xl lg:text-4xl font-fjalla uppercase tracking-wide leading-tight">
+            <div className={`w-full text-center md:text-left md:w-1/2 flex flex-col justify-center ${feat.reverse ? 'order-2 md:pl-6' : 'order-2 md:order-1 md:pr-6'}`}>
+              <h3 className="text-white text-2xl md:text-3xl lg:text-4xl font-fjalla uppercase tracking-wide leading-tight">
                 {feat.title}
               </h3>
-              <p className="mt-6 text-gray-400 text-[16px] sm:text-lg font-alegreya font-light leading-relaxed tracking-wide">
+              <p className="mt-6 text-gray-400 text-[16px] md:text-lg font-alegreya font-light leading-relaxed tracking-wide">
                 {feat.description}
               </p>
             </div>
